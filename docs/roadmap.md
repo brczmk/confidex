@@ -27,18 +27,20 @@ This roadmap turns the HLD into an actionable development sequence. Complete eac
 
 **Goal:** Resolve decisions that would otherwise cause rework during implementation.
 
+Decisions are recorded in [`mvp-spec.md`](mvp-spec.md).
+
 ### Tasks
 
-- [ ] Confirm the MVP excludes authentication and user profiles.
-- [ ] Confirm the first quiz modes: single category and optionally mixed categories.
-- [ ] Confirm difficulty values: `EASY`, `MEDIUM`, `HARD`.
-- [ ] Define allowed quiz question-count range and default (suggested default: 10).
-- [ ] Define behavior when fewer questions are available than requested.
-- [ ] Decide whether feedback is shown after every answer (recommended) or only at the end.
-- [ ] Define whether explanations are optional in the question bank.
-- [ ] Define quiz session lifecycle: `IN_PROGRESS`, `COMPLETED`, and any expiration/abandonment behavior.
-- [ ] Agree REST request/response contracts and shared TypeScript types.
-- [ ] Decide how initial questions will be authored and reviewed.
+- [x] Confirm the MVP excludes authentication and user profiles.
+- [x] Confirm the first quiz modes: single category and optionally mixed categories.
+- [x] Confirm difficulty values: `EASY`, `MEDIUM`, `HARD`.
+- [x] Define allowed quiz question-count range and default (suggested default: 10).
+- [x] Define behavior when fewer questions are available than requested.
+- [x] Decide whether feedback is shown after every answer (recommended) or only at the end.
+- [x] Define whether explanations are optional in the question bank.
+- [x] Define quiz session lifecycle: `IN_PROGRESS`, `COMPLETED`, and any expiration/abandonment behavior.
+- [x] Agree REST request/response contracts and shared TypeScript types.
+- [x] Decide how initial questions will be authored and reviewed.
 
 ### Design clarification
 
@@ -46,9 +48,9 @@ The HLD describes persisting the selected question set for each quiz. Implement 
 
 ### Exit criteria
 
-- [ ] MVP behavior is unambiguous.
-- [ ] API contracts are agreed before frontend/backend integration.
-- [ ] No unresolved data-model decision blocks implementation.
+- [x] MVP behavior is unambiguous.
+- [x] API contracts are agreed before frontend/backend integration.
+- [x] No unresolved data-model decision blocks implementation.
 
 ---
 
