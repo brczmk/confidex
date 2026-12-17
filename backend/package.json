@@ -13,7 +13,8 @@
     "db:seed": "tsx src/db/seed-cli.ts",
     "db:seed:validate": "tsx src/db/validate-seed-cli.ts",
     "test": "tsx --test src/**/*.test.ts",
-    "test:db": "tsx --test src/db/constraints.integration.test.ts"
+    "test:db": "tsx --test src/db/constraints.integration.test.ts",
+    "test:api": "tsx --test src/quiz/quiz.integration.test.ts"
   },
   "dependencies": {
     "@fastify/cors": "^10.0.2",

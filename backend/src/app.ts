@@ -1,10 +1,19 @@
 import cors from '@fastify/cors';
 import Fastify from 'fastify';
+import { randomUUID } from 'node:crypto';
+import { PrismaClient } from '@prisma/client';
 import pg from 'pg';
 import type { Config } from './config.js';
+import { registerErrorHandling } from './errors.js';
+import { registerQuizRoutes } from './quiz/routes.js';
 
 export function buildApp(config: Config) {
-  const app = Fastify({ logger: { level: config.LOG_LEVEL } });
+  const app = Fastify({
+    logger: { level: config.LOG_LEVEL },
+    genReqId: () => randomUUID(),
+  });
+  const prisma = new PrismaClient({ datasourceUrl: config.DATABASE_URL });
+  registerErrorHandling(app);
   const pool = new pg.Pool({
     connectionString: config.DATABASE_URL,
     connectionTimeoutMillis: 2000,
@@ -23,7 +32,10 @@ export function buildApp(config: Config) {
     }
   });
 
+  registerQuizRoutes(app, prisma);
+
   app.addHook('onClose', async () => {
+    await prisma.$disconnect();
     await pool.end();
   });
 

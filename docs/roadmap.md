@@ -154,23 +154,23 @@ The HLD describes persisting the selected question set for each quiz. Implement 
 
 ### Tasks
 
-- [ ] Implement quiz creation request validation.
-- [ ] Validate category, difficulty and question count.
-- [ ] Check that enough active questions match the selected filters.
-- [ ] Randomly select questions without replacement.
-- [ ] Persist the quiz session and its ordered question set in a transaction.
-- [ ] Return questions and four answer options without correctness metadata.
-- [ ] Implement `GET /api/quizzes/:id` to retrieve current quiz state.
-- [ ] Implement `POST /api/quizzes/:id/answers`.
-- [ ] Verify session is active, question belongs to session and answer belongs to question.
-- [ ] Reject duplicate answers and submissions to completed sessions.
-- [ ] Compare the selected answer with the stored correct answer on the backend.
-- [ ] Persist the response and return correctness, correct answer and explanation.
-- [ ] Implement quiz completion and result calculation.
-- [ ] Implement `GET /api/quizzes/:id/results`.
-- [ ] Return incorrect-answer review data.
-- [ ] Make completion idempotent or safely reject repeated completion requests.
-- [ ] Add tests for normal flow, insufficient questions, invalid IDs, duplicate submissions and out-of-order requests.
+- [x] Implement quiz creation request validation.
+- [x] Validate category, difficulty and question count.
+- [x] Check that enough active questions match the selected filters.
+- [x] Randomly select questions without replacement.
+- [x] Persist the quiz session and its ordered question set in a transaction.
+- [x] Return questions and four answer options without correctness metadata.
+- [x] Implement `GET /api/quizzes/:id` to retrieve current quiz state.
+- [x] Implement `POST /api/quizzes/:id/answers`.
+- [x] Verify session is active, question belongs to session and answer belongs to question.
+- [x] Reject duplicate answers and submissions to completed sessions.
+- [x] Compare the selected answer with the stored correct answer on the backend.
+- [x] Persist the response and return correctness, correct answer and explanation.
+- [x] Implement quiz completion and result calculation.
+- [x] Implement `GET /api/quizzes/:id/results`.
+- [x] Return incorrect-answer review data.
+- [x] Make completion idempotent or safely reject repeated completion requests.
+- [x] Add tests for normal flow, insufficient questions, invalid IDs, duplicate submissions and out-of-order requests.
 
 ### Important implementation rule
 
@@ -178,12 +178,12 @@ The create-quiz and get-current-question responses must never expose `is_correct
 
 ### Exit criteria
 
-- [ ] A quiz can be created through the API.
-- [ ] The selected question set and order remain stable.
-- [ ] Correct and incorrect answers are validated by the backend.
-- [ ] Duplicate and invalid submissions are rejected.
-- [ ] Results and incorrect-answer review are calculated correctly.
-- [ ] Backend integration tests cover the complete quiz lifecycle.
+- [x] A quiz can be created through the API.
+- [x] The selected question set and order remain stable.
+- [x] Correct and incorrect answers are validated by the backend.
+- [x] Duplicate and invalid submissions are rejected.
+- [x] Results and incorrect-answer review are calculated correctly.
+- [x] Backend integration tests cover the complete quiz lifecycle.
 
 ---
 
