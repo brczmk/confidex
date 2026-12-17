@@ -85,13 +85,13 @@ flowchart TD
   Layer                    Technology
   ------------------------ ------------------------------
   Frontend                 React, TypeScript, Vite
-  Styling                  Tailwind CSS
+  Styling                  Plain CSS (Tailwind not adopted)
   Backend                  Node.js, TypeScript, Fastify
   Database                 PostgreSQL
   ORM/migrations           Prisma
   Validation               Zod
-  API docs                 OpenAPI / Swagger
-  Unit/integration tests   Vitest
+  API docs                 Not implemented (post-MVP)
+  Unit/integration tests   node --test (backend), Vitest (frontend)
   End-to-end tests         Playwright
   Local deployment         Docker Compose
 
@@ -462,7 +462,7 @@ Suggested local endpoints:
   ------------ ------------------------------
   Frontend     `http://localhost:3000`
   Backend      `http://localhost:4000`
-  API docs     `http://localhost:4000/docs`
+  Health       `http://localhost:4000/health`
   PostgreSQL   `localhost:5432`
 
 ## 9. Non-functional requirements

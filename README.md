@@ -2,215 +2,171 @@
 
 **Build Knowledge. Gain Confidence.**
 
-Confidex is a local-first, web-based knowledge and quiz application.
-Users choose a knowledge category, configure a quiz, answer
-multiple-choice questions, and review their results and mistakes.
+Confidex is a local-first, web-based knowledge and quiz application. Users choose a knowledge
+category, configure a quiz, answer multiple-choice questions with immediate feedback, and review their
+results and mistakes. Everything runs locally with Docker Compose; no cloud services are needed.
 
-## Goals
+**Version:** 0.1.0 (MVP) - see [Release notes](#release-notes-and-known-limitations).
 
--   Improve general knowledge through interactive quizzes.
--   Cover multiple knowledge domains and difficulty levels.
--   Let users configure quiz length and difficulty.
--   Provide immediate feedback and explanations.
--   Maintain an expandable question bank.
--   Run locally using Docker Compose without cloud dependencies.
+## Features
 
-## Initial knowledge categories
+- **Dashboard:** category tree with question counts, difficulty (Easy / Medium / Hard / All) and a
+  question count (1-50) validated against the number of available questions.
+- **Gameplay:** one question at a time, four options, one answer per question, backend-validated
+  answers, immediate correct/incorrect feedback with explanation, progress indicator. Reloading the page
+  resumes the same quiz.
+- **Results:** score, percentage, duration, review of every incorrect answer, retry with the same
+  settings or return to the dashboard.
+- **Data-driven content:** categories and questions live in PostgreSQL and are loaded from JSON seed files.
 
--   History
--   Geography
--   Mathematics
--   Biology
--   Physics
--   Chemistry
--   Literature
--   Art & Culture
--   Science
--   Technology
--   Sports
--   General Knowledge
+## Technology
 
-Categories should be data-driven and expandable without code changes.
-
-## Core features
-
-### Dashboard and quiz setup
-
--   Browse categories and descriptions.
--   See the number of available questions per category.
--   Select a category or mixed-category mode.
--   Select Easy, Medium, Hard, or all difficulty levels.
--   Configure the number of questions.
--   Validate that enough questions are available before starting.
-
-Suggested defaults: 10 questions, all difficulty levels, one category.
-
-### Quiz gameplay
-
--   Show one question at a time.
--   Present exactly four answer options.
--   Allow one answer per question.
--   Show progress and question numbering.
--   Validate answers on the backend.
--   Give immediate correct/incorrect feedback.
--   Highlight the correct answer and show an explanation when available.
-
-### Results and review
-
--   Show total, correct and incorrect answers.
--   Calculate the percentage score.
--   Show quiz duration when available.
--   Review every incorrect answer, including the user's answer, the
-    correct answer and an explanation.
--   Allow retrying the configuration or returning to the dashboard.
-
-## Recommended technology stack
-
-  Area                     Technology
-  ------------------------ ------------------------------
-  Frontend                 React, TypeScript, Vite
-  Styling                  Tailwind CSS
-  Backend                  Node.js, TypeScript, Fastify
-  Database                 PostgreSQL
-  ORM and migrations       Prisma
-  Request validation       Zod
-  API documentation        OpenAPI / Swagger
-  Containers               Docker, Docker Compose
-  Unit/integration tests   Vitest
-  End-to-end tests         Playwright
+| Area                  | Technology                                                |
+| --------------------- | --------------------------------------------------------- |
+| Frontend              | React 18, TypeScript, Vite, React Router, plain CSS       |
+| Backend               | Node.js 22, TypeScript, Fastify 5, Zod                    |
+| Database              | PostgreSQL 16, Prisma (migrations and client)             |
+| Tests                 | `node --test` + tsx (backend), Vitest (frontend), Playwright (end-to-end) |
+| Containers            | Docker, Docker Compose, nginx (serves the built frontend) |
+| Lint / format         | ESLint, Prettier                                          |
 
 ## Project structure
 
-``` text
+```text
 confidex/
-├── frontend/
-├── backend/
-├── database/
-│   ├── migrations/
-│   └── seed/
-├── docker/
-│   ├── frontend.Dockerfile
-│   └── backend.Dockerfile
-├── docker-compose.yml
-├── .env.example
-├── .gitignore
-├── README.md
-└── confidex.md
+  backend/         Fastify API, Prisma schema + migrations, seed CLI, backend tests
+  frontend/        React SPA (pages, services/api.ts client, lib/ pure logic + unit tests)
+  database/        Seed data (database/seed/*.json) and database notes
+  docker/          Dockerfiles and nginx.conf (SPA fallback)
+  e2e/             Playwright end-to-end tests
+  docs/            Design (confidex.md), MVP spec, roadmap, specs
+  docker-compose.yml, .env.example
 ```
 
-## Run locally
+See [docs/confidex.md](./docs/confidex.md) for the architecture, data model and API design and
+[database/README.md](./database/README.md) for schema/seed details.
 
-### Requirements
+## Quick start (clean machine)
 
--   Docker Desktop or Docker Engine
--   Docker Compose
+Requirements: Docker (with Compose) and Node.js 22+ (for the one-off migration/seed step).
 
-### Start
+```bash
+cp .env.example .env              # PowerShell: copy .env.example .env
+# edit .env and set POSTGRES_PASSWORD
+docker compose up -d --build      # database, backend, frontend
 
-``` bash
-docker compose up -d --build
+# apply migrations and load the question bank (once; seeding is idempotent)
+cd backend
+npm ci
+export DATABASE_URL="postgresql://confidex:<password>@localhost:5432/confidex"   # PowerShell: $env:DATABASE_URL = "..."
+npm run db:migrate
+npm run db:seed
 ```
 
-### Stop
+Open http://localhost:3000.
 
-``` bash
-docker compose down
+| Service      | URL                          |
+| ------------ | ---------------------------- |
+| Frontend     | http://localhost:3000        |
+| Backend API  | http://localhost:4000/api    |
+| Health check | http://localhost:4000/health |
+| PostgreSQL   | localhost:5432               |
+
+Stop with `docker compose down` (data is kept in the named volume `confidex-db-data`).
+`docker compose down -v` **deletes the database volume and all its data**.
+
+## Configuration
+
+All settings are environment variables in `.env` (template: `.env.example`; `.env` is git-ignored).
+
+| Variable                          | Default                 | Purpose                                      |
+| --------------------------------- | ----------------------- | -------------------------------------------- |
+| `POSTGRES_USER` / `POSTGRES_DB`   | `confidex`              | Database user / name                         |
+| `POSTGRES_PASSWORD`               | (required)              | Database password - choose your own          |
+| `DATABASE_PORT`                   | `5432`                  | Host port of PostgreSQL                      |
+| `BACKEND_PORT`                    | `4000`                  | Host port of the API                         |
+| `LOG_LEVEL`                       | `info`                  | Backend log level (structured JSON logs)     |
+| `FRONTEND_ORIGIN`                 | `http://localhost:3000` | Allowed CORS origin                          |
+| `FRONTEND_PORT`                   | `3000`                  | Host port of the frontend                    |
+| `VITE_API_URL`                    | `http://localhost:4000` | API URL as seen by the browser (build-time)  |
+
+If you change `FRONTEND_PORT`/`BACKEND_PORT`, update `FRONTEND_ORIGIN` and `VITE_API_URL` to match and
+rebuild (`docker compose up -d --build`).
+
+## Database operations
+
+Run from `backend/` with `DATABASE_URL` set:
+
+```bash
+npm run db:migrate        # apply versioned migrations (safe for existing data)
+npm run db:seed           # idempotent seed; never deletes rows
+npm run db:seed:validate  # validate seed files without touching the database
 ```
 
-### Stop and delete persisted database data
+**Backup** (while the stack is running):
 
-``` bash
-docker compose down -v
+```bash
+docker compose exec -T confidex-database pg_dump -U confidex -d confidex > confidex-backup.sql
 ```
 
-> Warning: `docker compose down -v` removes the database volume and its
-> data.
+**Restore** into a migrated, empty database:
 
-Suggested local endpoints:
+```bash
+docker compose exec -T confidex-database psql -U confidex -d confidex < confidex-backup.sql
+```
 
-  Service             URL
-  ------------------- ----------------------------
-  Frontend            http://localhost:3000
-  Backend API         http://localhost:4000
-  API documentation   http://localhost:4000/docs
-  PostgreSQL          localhost:5432
+**Reset** (destroys all data - local development only): `docker compose down -v`, then start the
+stack and run migrate + seed again.
 
-The database must use a named Docker volume so that data survives
-container restarts.
+## Question bank
 
-## Question bank requirements
+Each question has a category, a difficulty (`EASY`, `MEDIUM`, `HARD`), text, exactly four answers with
+exactly one correct, an optional explanation and an active flag. Rules are enforced by database
+constraints and by seed validation. Add content by editing/adding files in `database/seed/` and running
+`npm run db:seed`; retire a question by setting `is_active = false`.
 
-Each question should have:
+## Development and testing
 
--   A category.
--   A difficulty level: `EASY`, `MEDIUM` or `HARD`.
--   Question text.
--   Exactly four answer options.
--   Exactly one correct answer.
--   An optional explanation.
--   An active/inactive status.
+```bash
+npm install                  # root: lint/format tooling
+npm run lint                 # ESLint
+npm run format:check         # Prettier (some pre-existing files still need formatting)
 
-Questions should be stored in PostgreSQL, not hardcoded in frontend
-source files. Seed data should be provided for initial development.
+cd backend  && npm ci && npm test && npm run test:api   # unit + API integration (needs DATABASE_URL, migrated + seeded DB)
+cd frontend && npm ci && npm run typecheck && npm test && npm run build
+cd e2e      && npm ci && npx playwright install chromium && npm test
+```
 
-Suggested initial content target: 10--12 categories, 3 difficulty levels
-and 50--100 questions per category. This is a content target, not a
-technical limit.
+The e2e suite starts the backend and the Vite dev server itself (ports 4100/3100, against `DATABASE_URL`),
+or runs against an existing stack with `E2E_BASE_URL` and `E2E_API_URL`. CI (`.github/workflows/ci.yml`)
+runs all of the above with a PostgreSQL service.
 
-## MVP scope
+## Release notes and known limitations
 
--   [ ] Docker Compose environment
--   [ ] PostgreSQL schema and migrations
--   [ ] Initial question seed data
--   [ ] Category selection
--   [ ] Difficulty selection
--   [ ] Configurable question count
--   [ ] Random question selection without replacement
--   [ ] Four-option multiple-choice questions
--   [ ] Backend answer validation
--   [ ] Immediate feedback and explanations
--   [ ] Quiz progress indicator
--   [ ] Results summary and score calculation
--   [ ] Incorrect answer review
--   [ ] Retry and return-to-dashboard actions
--   [ ] Automated tests
+**0.1.0 - MVP.** Dashboard, quiz gameplay with backend answer validation, results and mistake review,
+Docker Compose deployment, seed data (4 categories, 9 questions - a development dataset, not the full
+content target), automated tests.
+
+Known limitations / follow-ups:
+
+- The stack does not run migrations or seeding automatically; run them once as described above.
+- No OpenAPI/Swagger documentation, and no Tailwind (plain CSS) - both were proposals in the original design.
+- Seed content is small; the target of 50-100 questions per category is not met.
+- No authentication, quiz history or statistics (anonymous, single-user MVP).
+- Accessibility was built in (labels, focus, ARIA progress) but has not been formally audited.
+- The CI workflow was added without having run on GitHub yet.
+
+### Release checklist
+
+- [ ] `docker compose up -d --build` starts all services; health checks are `healthy`.
+- [ ] `npm run db:migrate` and `npm run db:seed` succeed on a fresh database.
+- [ ] A quiz can be completed and mistakes reviewed (`e2e` suite green).
+- [ ] Data survives `docker compose restart` / `down` + `up` (volume `confidex-db-data`).
+- [ ] No secrets committed; `.env` is untracked.
+- [ ] Tag the release: `git tag -a v0.1.0 -m "Confidex MVP"` after merging to `main`.
 
 ## Future enhancements
 
--   User profiles and authentication
--   Quiz history and performance statistics
--   Progress tracking by category
--   Daily challenges and streaks
--   Achievements and badges
--   Timed quizzes
--   Adaptive difficulty
--   Bookmarked questions
--   Weak-area tracking
--   AI-assisted question generation
--   Question administration and bulk import
-
-See [confidex.md](./confidex.md) for the high-level architecture, components, data
-model and API design.
-
-## Local development
-
-```powershell
-copy .env.example .env   # set POSTGRES_PASSWORD
-npm install             # lint/format tooling
-npm run dev             # docker compose up -d --build
-npm run logs            # follow container logs
-npm run stop            # docker compose down (data kept; add -v to wipe)
-```
-
-Frontend: http://localhost:3000 - Backend health: http://localhost:4000/health
-
-Database migrations and seed data (see [database/README.md](./database/README.md)):
-
-```powershell
-cd backend
-npm install
-$env:DATABASE_URL = "postgresql://confidex:<password>@localhost:5432/confidex"
-npm run db:migrate   # apply migrations to a fresh database
-npm run db:seed      # idempotent seed of the curated dev dataset
-npm test             # unit tests (add DATABASE_URL for the DB constraint tests)
-```
+User profiles and authentication, quiz history and statistics, progress per category, daily challenges,
+achievements, timed quizzes, adaptive difficulty, bookmarks, AI-assisted question generation and
+question administration / bulk import.
