@@ -1,29 +1,29 @@
-import { useEffect, useState } from 'react';
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
-
-type ApiState = 'checking' | 'up' | 'down';
+import { Link, Route, Routes } from 'react-router-dom';
+import { DashboardPage } from './pages/DashboardPage';
+import { QuizPage } from './pages/QuizPage';
+import { ResultsPage } from './pages/ResultsPage';
+import { NotFound } from './ui';
 
 export function App() {
-  const [api, setApi] = useState<ApiState>('checking');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${API_URL}/health`, { signal: controller.signal })
-      .then((res) => setApi(res.ok ? 'up' : 'down'))
-      .catch((err: unknown) => {
-        if (!(err instanceof DOMException && err.name === 'AbortError')) setApi('down');
-      });
-    return () => controller.abort();
-  }, []);
-
   return (
-    <main>
-      <h1>Confidex</h1>
-      <p className="tagline">Build Knowledge. Gain Confidence.</p>
-      <p role="status">
-        Backend: {api === 'checking' ? 'checking…' : api === 'up' ? 'connected' : 'unavailable'}
-      </p>
-    </main>
+    <>
+      <header className="header">
+        <Link to="/" className="brand">
+          <span className="logo" aria-hidden="true">
+            ◆
+          </span>{' '}
+          Confidex
+        </Link>
+        <span className="tagline">Építsd a tudásod. Szerezz magabiztosságot.</span>
+      </header>
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/quiz/:quizId" element={<QuizPage />} />
+          <Route path="/quiz/:quizId/results" element={<ResultsPage />} />
+          <Route path="*" element={<NotFound message="Az oldal nem található" />} />
+        </Routes>
+      </main>
+    </>
   );
 }

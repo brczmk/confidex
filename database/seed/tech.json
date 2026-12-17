@@ -1,0 +1,261 @@
+{
+  "categories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "name": "Technológia",
+      "description": "Informatika, eszközök és találmányok"
+    }
+  ],
+  "questions": [
+    {
+      "id": "70000000-0000-4000-8000-000000000001",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "EASY",
+      "text": "Mit jelent a „CPU” rövidítés?",
+      "explanation": "A CPU a számítógép „agya”.",
+      "answers": [
+        {
+          "text": "Központi feldolgozóegység",
+          "isCorrect": true
+        },
+        {
+          "text": "Számítógép-nyomtató egység",
+          "isCorrect": false
+        },
+        {
+          "text": "Központi tápellátás",
+          "isCorrect": false
+        },
+        {
+          "text": "Kábeles port",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000002",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "EASY",
+      "text": "Melyik cég fejlesztette az Android operációs rendszert?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Apple",
+          "isCorrect": false
+        },
+        {
+          "text": "Google",
+          "isCorrect": true
+        },
+        {
+          "text": "Microsoft",
+          "isCorrect": false
+        },
+        {
+          "text": "Nokia",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000003",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "EASY",
+      "text": "Mit jelent a „WWW” rövidítés?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Wide World Window",
+          "isCorrect": false
+        },
+        {
+          "text": "Web Work World",
+          "isCorrect": false
+        },
+        {
+          "text": "World Wide Web",
+          "isCorrect": true
+        },
+        {
+          "text": "World Web Wire",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000004",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "MEDIUM",
+      "text": "Hány bit van egy bájtban?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "text": "8",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000005",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "MEDIUM",
+      "text": "Melyik programozási nyelv neve egyezik egy kígyóéval?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Python",
+          "isCorrect": true
+        },
+        {
+          "text": "Ruby",
+          "isCorrect": false
+        },
+        {
+          "text": "Java",
+          "isCorrect": false
+        },
+        {
+          "text": "Swift",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000006",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "MEDIUM",
+      "text": "Ki alapította a Microsoftot Paul Allennel?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Steve Jobs",
+          "isCorrect": false
+        },
+        {
+          "text": "Bill Gates",
+          "isCorrect": true
+        },
+        {
+          "text": "Mark Zuckerberg",
+          "isCorrect": false
+        },
+        {
+          "text": "Larry Page",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000007",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "MEDIUM",
+      "text": "Melyik protokollt használják a weboldalak biztonságos átvitelére?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "FTP",
+          "isCorrect": false
+        },
+        {
+          "text": "SMTP",
+          "isCorrect": false
+        },
+        {
+          "text": "HTTPS",
+          "isCorrect": true
+        },
+        {
+          "text": "SSH",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000008",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "HARD",
+      "text": "Ki alkotta meg a Linux kernelt?",
+      "explanation": "Torvalds 1991-ben kezdte el fejleszteni.",
+      "answers": [
+        {
+          "text": "Richard Stallman",
+          "isCorrect": false
+        },
+        {
+          "text": "Dennis Ritchie",
+          "isCorrect": false
+        },
+        {
+          "text": "Ken Thompson",
+          "isCorrect": false
+        },
+        {
+          "text": "Linus Torvalds",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000009",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "HARD",
+      "text": "Melyik adatstruktúra működik „utolsóként be, elsőként ki” (LIFO) elven?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Verem",
+          "isCorrect": true
+        },
+        {
+          "text": "Sor",
+          "isCorrect": false
+        },
+        {
+          "text": "Gráf",
+          "isCorrect": false
+        },
+        {
+          "text": "Hash-tábla",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "70000000-0000-4000-8000-000000000010",
+      "categoryId": "00000000-0000-4000-8000-000000000009",
+      "difficulty": "HARD",
+      "text": "Mi az IPv4-cím hossza bitekben?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "text": "32",
+          "isCorrect": true
+        },
+        {
+          "text": "64",
+          "isCorrect": false
+        },
+        {
+          "text": "128",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}
