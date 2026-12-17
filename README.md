@@ -191,3 +191,15 @@ technical limit.
 
 See [confidex.md](./confidex.md) for the high-level architecture, components, data
 model and API design.
+
+## Local development
+
+```powershell
+copy .env.example .env   # set POSTGRES_PASSWORD
+npm install             # lint/format tooling
+npm run dev             # docker compose up -d --build
+npm run logs            # follow container logs
+npm run stop            # docker compose down (data kept; add -v to wipe)
+```
+
+Frontend: http://localhost:3000 - Backend health: http://localhost:4000/health
