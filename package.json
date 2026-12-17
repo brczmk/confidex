@@ -8,6 +8,7 @@
     "stop": "docker compose down",
     "logs": "docker compose logs -f --tail=100",
     "lint": "eslint .",
+    "test:e2e": "npm test --prefix e2e",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
