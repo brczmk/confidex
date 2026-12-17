@@ -1,0 +1,261 @@
+{
+  "categories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "Történelem",
+      "description": "Események, személyek és korszakok"
+    }
+  ],
+  "questions": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "EASY",
+      "text": "Melyik évben kezdődött a magyar szabadságharc?",
+      "explanation": "A forradalom 1848. március 15-én tört ki Pesten.",
+      "answers": [
+        {
+          "text": "1848",
+          "isCorrect": true
+        },
+        {
+          "text": "1789",
+          "isCorrect": false
+        },
+        {
+          "text": "1867",
+          "isCorrect": false
+        },
+        {
+          "text": "1914",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "EASY",
+      "text": "Ki volt Magyarország első királya?",
+      "explanation": "István 1000-ben vagy 1001-ben koronáztatta meg magát.",
+      "answers": [
+        {
+          "text": "Árpád",
+          "isCorrect": false
+        },
+        {
+          "text": "I. (Szent) István",
+          "isCorrect": true
+        },
+        {
+          "text": "Szent László",
+          "isCorrect": false
+        },
+        {
+          "text": "Mátyás",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000003",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "EASY",
+      "text": "Melyik évben ért véget a második világháború Európában?",
+      "explanation": "Németország 1945 májusában kapitulált.",
+      "answers": [
+        {
+          "text": "1939",
+          "isCorrect": false
+        },
+        {
+          "text": "1918",
+          "isCorrect": false
+        },
+        {
+          "text": "1945",
+          "isCorrect": true
+        },
+        {
+          "text": "1956",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000004",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "MEDIUM",
+      "text": "Melyik csatában győzték le a magyarok az oszmánokat 1456-ban?",
+      "explanation": "Hunyadi János győzelme miatt szól a déli harangszó.",
+      "answers": [
+        {
+          "text": "Mohács",
+          "isCorrect": false
+        },
+        {
+          "text": "Mohi",
+          "isCorrect": false
+        },
+        {
+          "text": "Várna",
+          "isCorrect": false
+        },
+        {
+          "text": "Nándorfehérvár",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000005",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "MEDIUM",
+      "text": "Ki volt az első ember a Holdon?",
+      "explanation": "Neil Armstrong 1969. július 20-án lépett a Holdra.",
+      "answers": [
+        {
+          "text": "Neil Armstrong",
+          "isCorrect": true
+        },
+        {
+          "text": "Buzz Aldrin",
+          "isCorrect": false
+        },
+        {
+          "text": "Jurij Gagarin",
+          "isCorrect": false
+        },
+        {
+          "text": "John Glenn",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000006",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "MEDIUM",
+      "text": "Melyik évben zuhant le a berlini fal?",
+      "explanation": "A fal 1989. november 9-én nyílt meg.",
+      "answers": [
+        {
+          "text": "1991",
+          "isCorrect": false
+        },
+        {
+          "text": "1989",
+          "isCorrect": true
+        },
+        {
+          "text": "1985",
+          "isCorrect": false
+        },
+        {
+          "text": "1979",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000007",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "MEDIUM",
+      "text": "Melyik évben volt a mohácsi csata?",
+      "explanation": "A csatavesztés után az ország három részre szakadt.",
+      "answers": [
+        {
+          "text": "1456",
+          "isCorrect": false
+        },
+        {
+          "text": "1241",
+          "isCorrect": false
+        },
+        {
+          "text": "1526",
+          "isCorrect": true
+        },
+        {
+          "text": "1687",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000008",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "HARD",
+      "text": "Melyik évben írták alá a Magna Cartát?",
+      "explanation": "János király 1215-ben kényszerült elfogadni a nagy szabadságlevelet.",
+      "answers": [
+        {
+          "text": "1066",
+          "isCorrect": false
+        },
+        {
+          "text": "1348",
+          "isCorrect": false
+        },
+        {
+          "text": "1492",
+          "isCorrect": false
+        },
+        {
+          "text": "1215",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000009",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "HARD",
+      "text": "Melyik békeszerződés zárta le Magyarország számára az első világháborút?",
+      "explanation": "A trianoni békét 1920. június 4-én írták alá.",
+      "answers": [
+        {
+          "text": "Trianoni békeszerződés",
+          "isCorrect": true
+        },
+        {
+          "text": "Versailles-i békeszerződés",
+          "isCorrect": false
+        },
+        {
+          "text": "Párizsi békeszerződés",
+          "isCorrect": false
+        },
+        {
+          "text": "Szatmári béke",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000010",
+      "categoryId": "00000000-0000-4000-8000-000000000005",
+      "difficulty": "HARD",
+      "text": "Ki volt az első római császár?",
+      "explanation": "Augustus i. e. 27-től uralkodott.",
+      "answers": [
+        {
+          "text": "Julius Caesar",
+          "isCorrect": false
+        },
+        {
+          "text": "Augustus",
+          "isCorrect": true
+        },
+        {
+          "text": "Nero",
+          "isCorrect": false
+        },
+        {
+          "text": "Traianus",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

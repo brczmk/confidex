@@ -4,19 +4,19 @@ import { ApiError } from './api';
 
 export function friendlyMessage(err: unknown): string {
   if (err instanceof ApiError) {
-    if (err.code === 'NOT_FOUND') return "We couldn't find that.";
+    if (err.code === 'NOT_FOUND') return 'Nem találjuk, amit keresel.';
     if (err.code === 'INSUFFICIENT_QUESTIONS' && err.availableCount !== undefined)
-      return `Only ${err.availableCount} questions are available for this selection.`;
-    if (err.status === 400) return 'Please check your input.';
+      return `Ehhez a kiválasztáshoz csak ${err.availableCount} kérdés érhető el.`;
+    if (err.status === 400) return 'Kérjük, ellenőrizd a megadott adatokat.';
   }
-  return 'Something went wrong. Please try again.';
+  return 'Hiba történt. Kérjük, próbáld újra.';
 }
 
 export function Spinner({ label }: { label?: string }) {
   return (
     <span className="spinner" role="status">
       <span className="spinner-dot" aria-hidden="true" />
-      <span className={label ? undefined : 'sr-only'}>{label ?? 'Loading…'}</span>
+      <span className={label ? undefined : 'sr-only'}>{label ?? 'Betöltés…'}</span>
     </span>
   );
 }
@@ -31,7 +31,7 @@ export function Loading({ children }: { children?: ReactNode }) {
   if (!visible)
     return (
       <span className="sr-only" role="status">
-        Loading…
+        Betöltés…
       </span>
     );
   return (
@@ -50,26 +50,26 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
         ⚠️
       </div>
       <p className="state-title">{friendlyMessage(error)}</p>
-      {requestId && <p className="muted small">Reference: {requestId}</p>}
+      {requestId && <p className="muted small">Hivatkozás: {requestId}</p>}
       {onRetry && (
         <button className="btn" onClick={onRetry}>
-          Retry
+          Újra
         </button>
       )}
     </div>
   );
 }
 
-export function NotFound({ message = 'Not found' }: { message?: string }) {
+export function NotFound({ message = 'Nem található' }: { message?: string }) {
   return (
     <div className="state card">
       <div className="state-icon" aria-hidden="true">
         🧭
       </div>
       <h1 className="state-title">{message}</h1>
-      <p className="muted">We couldn't find what you were looking for.</p>
+      <p className="muted">Nem találtuk meg, amit kerestél.</p>
       <Link className="btn" to="/">
-        Back to dashboard
+        Vissza a főoldalra
       </Link>
     </div>
   );

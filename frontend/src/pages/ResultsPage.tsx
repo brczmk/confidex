@@ -3,6 +3,8 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ApiError, api, flattenCategories, type Results } from '../api';
 import { ErrorState, Loading, NotFound, Spinner, friendlyMessage, useAsync } from '../ui';
 
+const DIFFICULTY_HU: Record<string, string> = { EASY: 'Könnyű', MEDIUM: 'Közepes', HARD: 'Nehéz' };
+
 function formatDuration(total: number): string {
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
@@ -15,7 +17,12 @@ function ScoreRing({ percent }: { percent: number }) {
   const r = 52;
   const c = 2 * Math.PI * r;
   return (
-    <svg className="ring" viewBox="0 0 120 120" role="img" aria-label={`Score ${percent} percent`}>
+    <svg
+      className="ring"
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label={`Pontszám: ${percent} százalék`}
+    >
       <circle cx="60" cy="60" r={r} className="ring-bg" />
       <circle
         cx="60"
@@ -46,14 +53,14 @@ function ResultsView({ results }: { results: Results }) {
   const cfg = results.configuration;
 
   const categoryName = !cfg.categoryId
-    ? 'All categories'
+    ? 'Minden kategória'
     : ((categories.data
         ? flattenCategories(categories.data).find((c) => c.id === cfg.categoryId)?.name
         : undefined) ?? '…');
   const difficulty =
     cfg.difficulty.length === 0
-      ? 'All difficulties'
-      : cfg.difficulty.map((d) => d[0] + d.slice(1).toLowerCase()).join(', ');
+      ? 'Minden nehézség'
+      : cfg.difficulty.map((d) => DIFFICULTY_HU[d] ?? d).join(', ');
 
   const retry = async () => {
     setRetrying(true);
@@ -82,29 +89,29 @@ function ResultsView({ results }: { results: Results }) {
         <div>
           <h1>
             {perfect
-              ? 'All answers correct!'
-              : `${results.correctAnswers} / ${results.totalQuestions} correct`}
+              ? 'Minden válasz helyes!'
+              : `${results.correctAnswers} / ${results.totalQuestions} helyes`}
           </h1>
           <dl className="stats">
             <div>
-              <dt>Total</dt>
+              <dt>Összes</dt>
               <dd>{results.totalQuestions}</dd>
             </div>
             <div>
-              <dt>Correct</dt>
+              <dt>Helyes</dt>
               <dd className="ok-text">{results.correctAnswers}</dd>
             </div>
             <div>
-              <dt>Incorrect</dt>
+              <dt>Helytelen</dt>
               <dd className="bad-text">{results.incorrectAnswers}</dd>
             </div>
             <div>
-              <dt>Time</dt>
+              <dt>Idő</dt>
               <dd>{formatDuration(results.durationSeconds)}</dd>
             </div>
           </dl>
           <p className="muted small">
-            {categoryName} · {difficulty} · {cfg.questionCount} questions
+            {categoryName} · {difficulty} · {cfg.questionCount} kérdés
           </p>
         </div>
       </section>
@@ -116,10 +123,10 @@ function ResultsView({ results }: { results: Results }) {
       )}
       <div className="actions">
         <button className="btn primary big" onClick={() => void retry()} disabled={retrying}>
-          {retrying ? <Spinner label="Starting…" /> : '↻ Retry same quiz'}
+          {retrying ? <Spinner label="Indítás…" /> : '↻ Ugyanaz a kvíz újra'}
         </button>
         <Link className="btn big" to="/">
-          Dashboard
+          Főoldal
         </Link>
       </div>
 
@@ -128,17 +135,17 @@ function ResultsView({ results }: { results: Results }) {
           <div className="state-icon" aria-hidden="true">
             🏆
           </div>
-          <p className="state-title">Flawless! Nothing to review.</p>
+          <p className="state-title">Hibátlan! Nincs mit átnézni.</p>
         </div>
       ) : (
         <section aria-labelledby="review-h">
-          <h2 id="review-h">Review your mistakes</h2>
+          <h2 id="review-h">Nézd át a hibáidat</h2>
           <ol className="review">
             {results.incorrectQuestions.map((q) => (
               <li key={q.questionId} className="card">
                 <p className="question-text">{q.question}</p>
-                <p className="bad-text">✗ Your answer: {q.selectedAnswer}</p>
-                <p className="ok-text">✓ Correct answer: {q.correctAnswer}</p>
+                <p className="bad-text">✗ A te válaszod: {q.selectedAnswer}</p>
+                <p className="ok-text">✓ Helyes válasz: {q.correctAnswer}</p>
                 {q.explanation && <p className="muted">{q.explanation}</p>}
               </li>
             ))}
@@ -156,7 +163,8 @@ export function ResultsPage() {
   const err = results.error;
   if (err instanceof ApiError) {
     if (err.code === 'QUIZ_NOT_COMPLETED') return <Navigate to={`/quiz/${quizId}`} replace />;
-    if (err.status === 404 || err.status === 400) return <NotFound message="Results not found" />;
+    if (err.status === 404 || err.status === 400)
+      return <NotFound message="Az eredmény nem található" />;
   }
   if (err) return <ErrorState error={err} onRetry={results.reload} />;
   return results.data ? <ResultsView results={results.data} /> : null;

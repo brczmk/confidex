@@ -1,0 +1,261 @@
+{
+  "categories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "name": "Irodalom",
+      "description": "Írók, költők és művek"
+    }
+  ],
+  "questions": [
+    {
+      "id": "50000000-0000-4000-8000-000000000001",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "EASY",
+      "text": "Ki írta a Toldi című elbeszélő költeményt?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Arany János",
+          "isCorrect": true
+        },
+        {
+          "text": "Petőfi Sándor",
+          "isCorrect": false
+        },
+        {
+          "text": "Ady Endre",
+          "isCorrect": false
+        },
+        {
+          "text": "Jókai Mór",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000002",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "EASY",
+      "text": "Ki írta A Pál utcai fiúkat?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Mikszáth Kálmán",
+          "isCorrect": false
+        },
+        {
+          "text": "Molnár Ferenc",
+          "isCorrect": true
+        },
+        {
+          "text": "Móricz Zsigmond",
+          "isCorrect": false
+        },
+        {
+          "text": "Gárdonyi Géza",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000003",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "EASY",
+      "text": "Ki írta az Egri csillagokat?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Jókai Mór",
+          "isCorrect": false
+        },
+        {
+          "text": "Mikszáth Kálmán",
+          "isCorrect": false
+        },
+        {
+          "text": "Gárdonyi Géza",
+          "isCorrect": true
+        },
+        {
+          "text": "Arany János",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000004",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "MEDIUM",
+      "text": "Melyik Petőfi Sándor leghíresebb elbeszélő költeménye?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Toldi",
+          "isCorrect": false
+        },
+        {
+          "text": "Buda halála",
+          "isCorrect": false
+        },
+        {
+          "text": "Az ember tragédiája",
+          "isCorrect": false
+        },
+        {
+          "text": "János vitéz",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000005",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "MEDIUM",
+      "text": "Ki írta Az ember tragédiáját?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Madách Imre",
+          "isCorrect": true
+        },
+        {
+          "text": "Katona József",
+          "isCorrect": false
+        },
+        {
+          "text": "Vörösmarty Mihály",
+          "isCorrect": false
+        },
+        {
+          "text": "Kölcsey Ferenc",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000006",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "MEDIUM",
+      "text": "Ki írta a Rómeó és Júlia című drámát?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Charles Dickens",
+          "isCorrect": false
+        },
+        {
+          "text": "William Shakespeare",
+          "isCorrect": true
+        },
+        {
+          "text": "Molière",
+          "isCorrect": false
+        },
+        {
+          "text": "Goethe",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000007",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "MEDIUM",
+      "text": "Ki a szerzője a Himnusznak?",
+      "explanation": "A verset Kölcsey 1823-ban írta, zenéjét Erkel szerezte.",
+      "answers": [
+        {
+          "text": "Vörösmarty Mihály",
+          "isCorrect": false
+        },
+        {
+          "text": "Erkel Ferenc",
+          "isCorrect": false
+        },
+        {
+          "text": "Kölcsey Ferenc",
+          "isCorrect": true
+        },
+        {
+          "text": "Petőfi Sándor",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000008",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "HARD",
+      "text": "Ki írta a Légy jó mindhalálig című regényt?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Krúdy Gyula",
+          "isCorrect": false
+        },
+        {
+          "text": "Tamási Áron",
+          "isCorrect": false
+        },
+        {
+          "text": "Kosztolányi Dezső",
+          "isCorrect": false
+        },
+        {
+          "text": "Móricz Zsigmond",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000009",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "HARD",
+      "text": "Melyik magyar író kapott irodalmi Nobel-díjat 2002-ben?",
+      "explanation": "Kertész Imre a Sorstalanság szerzője.",
+      "answers": [
+        {
+          "text": "Kertész Imre",
+          "isCorrect": true
+        },
+        {
+          "text": "Esterházy Péter",
+          "isCorrect": false
+        },
+        {
+          "text": "Nádas Péter",
+          "isCorrect": false
+        },
+        {
+          "text": "Szabó Magda",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000010",
+      "categoryId": "00000000-0000-4000-8000-000000000007",
+      "difficulty": "HARD",
+      "text": "Ki írta a Don Quijote című regényt?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Lope de Vega",
+          "isCorrect": false
+        },
+        {
+          "text": "Miguel de Cervantes",
+          "isCorrect": true
+        },
+        {
+          "text": "Dante Alighieri",
+          "isCorrect": false
+        },
+        {
+          "text": "Giovanni Boccaccio",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

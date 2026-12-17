@@ -1,0 +1,261 @@
+{
+  "categories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "name": "Általános műveltség",
+      "description": "Vegyes kérdések mindenféle témában"
+    }
+  ],
+  "questions": [
+    {
+      "id": "80000000-0000-4000-8000-000000000001",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "EASY",
+      "text": "Hány napból áll egy szökőév?",
+      "explanation": "A február ilyenkor 29 napos.",
+      "answers": [
+        {
+          "text": "366",
+          "isCorrect": true
+        },
+        {
+          "text": "365",
+          "isCorrect": false
+        },
+        {
+          "text": "364",
+          "isCorrect": false
+        },
+        {
+          "text": "367",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000002",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "EASY",
+      "text": "Melyik a legmagasabb hegycsúcs a Földön?",
+      "explanation": "Az Everest 8849 méter magas.",
+      "answers": [
+        {
+          "text": "K2",
+          "isCorrect": false
+        },
+        {
+          "text": "Mount Everest",
+          "isCorrect": true
+        },
+        {
+          "text": "Kilimandzsáró",
+          "isCorrect": false
+        },
+        {
+          "text": "Mont Blanc",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000003",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "EASY",
+      "text": "Melyik állat a „dzsungel királya” a közmondás szerint?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "A tigris",
+          "isCorrect": false
+        },
+        {
+          "text": "A gorilla",
+          "isCorrect": false
+        },
+        {
+          "text": "Az oroszlán",
+          "isCorrect": true
+        },
+        {
+          "text": "Az elefánt",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000004",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "MEDIUM",
+      "text": "Hány húrja van egy hagyományos gitárnak?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "text": "8",
+          "isCorrect": false
+        },
+        {
+          "text": "6",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000005",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "MEDIUM",
+      "text": "Melyik festő alkotta a Mona Lisát?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Leonardo da Vinci",
+          "isCorrect": true
+        },
+        {
+          "text": "Michelangelo",
+          "isCorrect": false
+        },
+        {
+          "text": "Raffaello",
+          "isCorrect": false
+        },
+        {
+          "text": "Rembrandt",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000006",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "MEDIUM",
+      "text": "Hány színből áll a szivárvány hagyományosan?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "text": "7",
+          "isCorrect": true
+        },
+        {
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "text": "8",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000007",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "MEDIUM",
+      "text": "Melyik magyar tudós kapott Nobel-díjat a C-vitamin felfedezéséért?",
+      "explanation": "Szent-Györgyi Albert 1937-ben kapta az orvosi Nobel-díjat.",
+      "answers": [
+        {
+          "text": "Bay Zoltán",
+          "isCorrect": false
+        },
+        {
+          "text": "Neumann János",
+          "isCorrect": false
+        },
+        {
+          "text": "Szent-Györgyi Albert",
+          "isCorrect": true
+        },
+        {
+          "text": "Békésy György",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000008",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "HARD",
+      "text": "Melyik zeneszerző alkotta a Kossuth-szimfóniát?",
+      "explanation": "Bartók a szimfonikus költeményt 1903-ban írta.",
+      "answers": [
+        {
+          "text": "Liszt Ferenc",
+          "isCorrect": false
+        },
+        {
+          "text": "Kodály Zoltán",
+          "isCorrect": false
+        },
+        {
+          "text": "Erkel Ferenc",
+          "isCorrect": false
+        },
+        {
+          "text": "Bartók Béla",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000009",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "HARD",
+      "text": "Melyik a világ legnépesebb országa 2023-as adatok szerint?",
+      "explanation": "India 2023-ban megelőzte Kínát.",
+      "answers": [
+        {
+          "text": "India",
+          "isCorrect": true
+        },
+        {
+          "text": "Kína",
+          "isCorrect": false
+        },
+        {
+          "text": "Egyesült Államok",
+          "isCorrect": false
+        },
+        {
+          "text": "Indonézia",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000010",
+      "categoryId": "00000000-0000-4000-8000-000000000010",
+      "difficulty": "HARD",
+      "text": "Ki találta fel a Rubik-kockát?",
+      "explanation": "Rubik Ernő 1974-ben alkotta meg.",
+      "answers": [
+        {
+          "text": "Neumann János",
+          "isCorrect": false
+        },
+        {
+          "text": "Rubik Ernő",
+          "isCorrect": true
+        },
+        {
+          "text": "Bíró László",
+          "isCorrect": false
+        },
+        {
+          "text": "Szilárd Leó",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

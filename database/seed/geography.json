@@ -2,8 +2,8 @@
   "categories": [
     {
       "id": "00000000-0000-4000-8000-000000000004",
-      "name": "Geography",
-      "description": "Countries, capitals and landmarks"
+      "name": "Földrajz",
+      "description": "Országok, fővárosok és nevezetességek"
     }
   ],
   "questions": [
@@ -11,11 +11,11 @@
       "id": "20000000-0000-4000-8000-000000000001",
       "categoryId": "00000000-0000-4000-8000-000000000004",
       "difficulty": "EASY",
-      "text": "What is the capital of France?",
+      "text": "Mi Franciaország fővárosa?",
       "explanation": null,
       "answers": [
         {
-          "text": "Paris",
+          "text": "Párizs",
           "isCorrect": true
         },
         {
@@ -27,7 +27,7 @@
           "isCorrect": false
         },
         {
-          "text": "Nice",
+          "text": "Nizza",
           "isCorrect": false
         }
       ]
@@ -36,23 +36,23 @@
       "id": "20000000-0000-4000-8000-000000000002",
       "categoryId": "00000000-0000-4000-8000-000000000004",
       "difficulty": "MEDIUM",
-      "text": "Which river flows through Budapest?",
-      "explanation": "The Danube divides Buda and Pest.",
+      "text": "Melyik folyó folyik át Budapesten?",
+      "explanation": "A Duna választja el egymástól Budát és Pestet.",
       "answers": [
         {
           "text": "Tisza",
           "isCorrect": false
         },
         {
-          "text": "Danube",
+          "text": "Duna",
           "isCorrect": true
         },
         {
-          "text": "Rhine",
+          "text": "Rajna",
           "isCorrect": false
         },
         {
-          "text": "Vistula",
+          "text": "Visztula",
           "isCorrect": false
         }
       ]
@@ -61,15 +61,15 @@
       "id": "20000000-0000-4000-8000-000000000003",
       "categoryId": "00000000-0000-4000-8000-000000000004",
       "difficulty": "HARD",
-      "text": "Which is the longest river in Europe?",
-      "explanation": "The Volga, at about 3,530 km, is Europe\u0027s longest river.",
+      "text": "Melyik Európa leghosszabb folyója?",
+      "explanation": "A Volga mintegy 3530 km hosszú, ez Európa leghosszabb folyója.",
       "answers": [
         {
-          "text": "Danube",
+          "text": "Duna",
           "isCorrect": false
         },
         {
-          "text": "Dnieper",
+          "text": "Dnyeper",
           "isCorrect": false
         },
         {
@@ -77,7 +77,257 @@
           "isCorrect": true
         },
         {
-          "text": "Rhine",
+          "text": "Rajna",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000004",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "EASY",
+      "text": "Melyik kontinensen található Egyiptom?",
+      "explanation": "Egyiptom nagy része Afrikában fekszik.",
+      "answers": [
+        {
+          "text": "Ázsia",
+          "isCorrect": false
+        },
+        {
+          "text": "Európa",
+          "isCorrect": false
+        },
+        {
+          "text": "Dél-Amerika",
+          "isCorrect": false
+        },
+        {
+          "text": "Afrika",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000005",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "EASY",
+      "text": "Mi Olaszország fővárosa?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Róma",
+          "isCorrect": true
+        },
+        {
+          "text": "Milánó",
+          "isCorrect": false
+        },
+        {
+          "text": "Velence",
+          "isCorrect": false
+        },
+        {
+          "text": "Nápoly",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000006",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "EASY",
+      "text": "Melyik a legnagyobb óceán a Földön?",
+      "explanation": "A Csendes-óceán a Föld felszínének közel egyharmadát borítja.",
+      "answers": [
+        {
+          "text": "Atlanti-óceán",
+          "isCorrect": false
+        },
+        {
+          "text": "Csendes-óceán",
+          "isCorrect": true
+        },
+        {
+          "text": "Indiai-óceán",
+          "isCorrect": false
+        },
+        {
+          "text": "Jeges-tenger",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000007",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "MEDIUM",
+      "text": "Mi Ausztrália fővárosa?",
+      "explanation": "Sokan Sydney-t gondolják, de a főváros Canberra.",
+      "answers": [
+        {
+          "text": "Sydney",
+          "isCorrect": false
+        },
+        {
+          "text": "Melbourne",
+          "isCorrect": false
+        },
+        {
+          "text": "Canberra",
+          "isCorrect": true
+        },
+        {
+          "text": "Perth",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000008",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "MEDIUM",
+      "text": "Melyik ország területe a legnagyobb a világon?",
+      "explanation": "Oroszország területe mintegy 17 millió km².",
+      "answers": [
+        {
+          "text": "Kanada",
+          "isCorrect": false
+        },
+        {
+          "text": "Kína",
+          "isCorrect": false
+        },
+        {
+          "text": "Egyesült Államok",
+          "isCorrect": false
+        },
+        {
+          "text": "Oroszország",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000009",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "MEDIUM",
+      "text": "Melyik tó Magyarország legnagyobb tava?",
+      "explanation": "A Balaton Közép-Európa legnagyobb tava.",
+      "answers": [
+        {
+          "text": "Balaton",
+          "isCorrect": true
+        },
+        {
+          "text": "Velencei-tó",
+          "isCorrect": false
+        },
+        {
+          "text": "Tisza-tó",
+          "isCorrect": false
+        },
+        {
+          "text": "Fertő",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000010",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "MEDIUM",
+      "text": "Melyik hegység választja el Európát és Ázsiát?",
+      "explanation": "Az Urál hagyományos határ Európa és Ázsia között.",
+      "answers": [
+        {
+          "text": "Alpok",
+          "isCorrect": false
+        },
+        {
+          "text": "Urál",
+          "isCorrect": true
+        },
+        {
+          "text": "Kárpátok",
+          "isCorrect": false
+        },
+        {
+          "text": "Pireneusok",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000011",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "HARD",
+      "text": "Melyik a világ legmélyebb tava?",
+      "explanation": "A Bajkál-tó több mint 1600 méter mély.",
+      "answers": [
+        {
+          "text": "Tanganyika-tó",
+          "isCorrect": false
+        },
+        {
+          "text": "Felső-tó",
+          "isCorrect": false
+        },
+        {
+          "text": "Bajkál-tó",
+          "isCorrect": true
+        },
+        {
+          "text": "Viktória-tó",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000012",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "HARD",
+      "text": "Melyik ország fővárosa Ulánbátor?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Kazahsztán",
+          "isCorrect": false
+        },
+        {
+          "text": "Üzbegisztán",
+          "isCorrect": false
+        },
+        {
+          "text": "Nepál",
+          "isCorrect": false
+        },
+        {
+          "text": "Mongólia",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000013",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "HARD",
+      "text": "Melyik a világ legmagasabb vízesése?",
+      "explanation": "A venezuelai Angel-vízesés 979 méter magas.",
+      "answers": [
+        {
+          "text": "Angel-vízesés",
+          "isCorrect": true
+        },
+        {
+          "text": "Niagara-vízesés",
+          "isCorrect": false
+        },
+        {
+          "text": "Viktória-vízesés",
+          "isCorrect": false
+        },
+        {
+          "text": "Iguazú-vízesés",
           "isCorrect": false
         }
       ]

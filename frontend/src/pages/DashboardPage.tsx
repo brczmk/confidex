@@ -11,7 +11,7 @@ import {
 } from '../api';
 import { ErrorState, Loading, Spinner, friendlyMessage, useAsync } from '../ui';
 
-const LABELS: Record<Difficulty, string> = { EASY: 'Easy', MEDIUM: 'Medium', HARD: 'Hard' };
+const LABELS: Record<Difficulty, string> = { EASY: 'Könnyű', MEDIUM: 'Közepes', HARD: 'Nehéz' };
 
 function CategoryCard({
   category,
@@ -38,13 +38,13 @@ function CategoryCard({
       </span>
       <span className="category-body">
         <span className="category-name" title={category?.name}>
-          {category?.name ?? 'All categories'}
+          {category?.name ?? 'Minden kategória'}
         </span>
         <span className="category-desc muted" title={category?.description ?? undefined}>
-          {category ? category.description : 'A mix of questions from every category'}
+          {category ? category.description : 'Válogatás minden kategóriából'}
         </span>
       </span>
-      {category && <span className="badge">{category.questionCount} questions</span>}
+      {category && <span className="badge">{category.questionCount} kérdés</span>}
     </button>
   );
 }
@@ -102,11 +102,11 @@ export function DashboardPage() {
   const validInt = /^\d+$/.test(countText.trim()) && count >= 1;
   const max = Math.min(50, available ?? 50);
   let fieldError: string | null = null;
-  if (!validInt) fieldError = 'Enter a whole number of at least 1.';
-  else if (count > 50) fieldError = 'You can ask for at most 50 questions.';
-  else if (available === 0) fieldError = 'No questions match this selection.';
+  if (!validInt) fieldError = 'Adj meg legalább 1-es egész számot.';
+  else if (count > 50) fieldError = 'Legfeljebb 50 kérdést kérhetsz.';
+  else if (available === 0) fieldError = 'Nincs a kiválasztásnak megfelelő kérdés.';
   else if (available !== null && count > available)
-    fieldError = `Only ${available} questions are available for this selection.`;
+    fieldError = `Ehhez a kiválasztáshoz csak ${available} kérdés érhető el.`;
   const canStart = !fieldError && available !== null && !submitting;
 
   const toggle = (d: Difficulty) =>
@@ -127,7 +127,7 @@ export function DashboardPage() {
       return;
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
-        setStartError('This category is no longer available.');
+        setStartError('Ez a kategória már nem érhető el.');
         categories.reload();
       } else {
         setStartError(friendlyMessage(err));
@@ -147,7 +147,7 @@ export function DashboardPage() {
         <div className="state-icon" aria-hidden="true">
           📚
         </div>
-        <p className="state-title">No categories available yet.</p>
+        <p className="state-title">Még nincs elérhető kategória.</p>
       </div>
     );
 
@@ -167,8 +167,8 @@ export function DashboardPage() {
   return (
     <div className="stack">
       <section className="hero">
-        <h1>What do you want to master today?</h1>
-        <p className="muted">Pick a category, tune the difficulty and start a quiz.</p>
+        <h1>Miből szeretnél ma jobb lenni?</h1>
+        <p className="muted">Válassz kategóriát, állítsd be a nehézséget, és indítsd el a kvízt.</p>
       </section>
 
       {startError && (
@@ -178,7 +178,7 @@ export function DashboardPage() {
       )}
 
       <section aria-labelledby="cat-h">
-        <h2 id="cat-h">1. Category</h2>
+        <h2 id="cat-h">1. Kategória</h2>
         <div role="radiogroup" aria-labelledby="cat-h" className="grid">
           <CategoryCard
             category={null}
@@ -191,9 +191,9 @@ export function DashboardPage() {
       </section>
 
       <section className="card config" aria-labelledby="cfg-h">
-        <h2 id="cfg-h">2. Configure</h2>
+        <h2 id="cfg-h">2. Beállítások</h2>
         <fieldset>
-          <legend>Difficulty</legend>
+          <legend>Nehézség</legend>
           <div className="chips">
             <button
               type="button"
@@ -201,7 +201,7 @@ export function DashboardPage() {
               aria-pressed={difficulty.length === 0}
               onClick={() => setDifficulty([])}
             >
-              {difficulty.length === 0 && '✓ '}All
+              {difficulty.length === 0 && '✓ '}Mind
             </button>
             {DIFFICULTIES.map((d) => (
               <button
@@ -219,12 +219,12 @@ export function DashboardPage() {
         </fieldset>
 
         <div className="field">
-          <label htmlFor="count">Number of questions</label>
+          <label htmlFor="count">Kérdések száma</label>
           <div className="stepper">
             <button
               type="button"
               className="btn small ghost"
-              aria-label="Fewer questions"
+              aria-label="Kevesebb kérdés"
               onClick={() => setCountText(String(Math.max(1, (validInt ? count : 10) - 1)))}
             >
               −
@@ -240,7 +240,7 @@ export function DashboardPage() {
             <button
               type="button"
               className="btn small ghost"
-              aria-label="More questions"
+              aria-label="Több kérdés"
               onClick={() => setCountText(String(Math.min(max, (validInt ? count : 0) + 1)))}
             >
               +
@@ -252,7 +252,7 @@ export function DashboardPage() {
             aria-live="polite"
           >
             {fieldError ??
-              (available === null ? 'Checking availability…' : `${available} questions available`)}
+              (available === null ? 'Elérhetőség ellenőrzése…' : `${available} kérdés érhető el`)}
           </p>
         </div>
         {countError !== null && (
@@ -262,7 +262,7 @@ export function DashboardPage() {
 
       <div className="actions">
         <button className="btn primary big" disabled={!canStart} onClick={start}>
-          {submitting ? <Spinner label="Starting…" /> : 'Start quiz →'}
+          {submitting ? <Spinner label="Indítás…" /> : 'Kvíz indítása →'}
         </button>
       </div>
     </div>

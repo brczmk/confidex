@@ -2,19 +2,25 @@
   "categories": [
     {
       "id": "00000000-0000-4000-8000-000000000001",
-      "name": "Science",
-      "description": "Natural sciences"
+      "name": "Tudomány",
+      "description": "Természettudományok"
     },
     {
       "id": "00000000-0000-4000-8000-000000000002",
-      "name": "Biology",
-      "description": "Life and living organisms",
+      "name": "Biológia",
+      "description": "Az élet és az élőlények világa",
       "parentId": "00000000-0000-4000-8000-000000000001"
     },
     {
       "id": "00000000-0000-4000-8000-000000000003",
-      "name": "Physics",
-      "description": "Matter, energy and motion",
+      "name": "Fizika",
+      "description": "Anyag, energia és mozgás",
+      "parentId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "name": "Kémia",
+      "description": "Elemek, vegyületek és reakciók",
       "parentId": "00000000-0000-4000-8000-000000000001"
     }
   ],
@@ -23,23 +29,23 @@
       "id": "10000000-0000-4000-8000-000000000001",
       "categoryId": "00000000-0000-4000-8000-000000000002",
       "difficulty": "EASY",
-      "text": "Which organ pumps blood around the human body?",
-      "explanation": "The heart is a muscular pump that circulates blood.",
+      "text": "Melyik szerv pumpálja a vért az emberi testben?",
+      "explanation": "A szív izmos pumpa, amely keringteti a vért.",
       "answers": [
         {
-          "text": "Liver",
-          "isCorrect": false
-        },
-        {
-          "text": "Heart",
+          "text": "A szív",
           "isCorrect": true
         },
         {
-          "text": "Lung",
+          "text": "A máj",
           "isCorrect": false
         },
         {
-          "text": "Kidney",
+          "text": "A tüdő",
+          "isCorrect": false
+        },
+        {
+          "text": "A vese",
           "isCorrect": false
         }
       ]
@@ -48,23 +54,23 @@
       "id": "10000000-0000-4000-8000-000000000002",
       "categoryId": "00000000-0000-4000-8000-000000000002",
       "difficulty": "MEDIUM",
-      "text": "Which organelle is the main site of ATP production in a cell?",
-      "explanation": "Mitochondria produce most of the cell\u0027s ATP through cellular respiration.",
+      "text": "Melyik sejtszervecske a sejt fő ATP-termelő helye?",
+      "explanation": "A mitokondriumok a sejtlégzés során termelik a sejt ATP-jének nagy részét.",
       "answers": [
         {
-          "text": "Nucleus",
+          "text": "A sejtmag",
           "isCorrect": false
         },
         {
-          "text": "Ribosome",
-          "isCorrect": false
-        },
-        {
-          "text": "Mitochondrion",
+          "text": "A mitokondrium",
           "isCorrect": true
         },
         {
-          "text": "Golgi apparatus",
+          "text": "A riboszóma",
+          "isCorrect": false
+        },
+        {
+          "text": "A Golgi-készülék",
           "isCorrect": false
         }
       ]
@@ -73,24 +79,24 @@
       "id": "10000000-0000-4000-8000-000000000003",
       "categoryId": "00000000-0000-4000-8000-000000000002",
       "difficulty": "HARD",
-      "text": "Which enzyme joins Okazaki fragments together during DNA replication?",
-      "explanation": "DNA ligase seals the nicks between Okazaki fragments on the lagging strand.",
+      "text": "Melyik enzim kapcsolja össze az Okazaki-fragmenseket a DNS-replikáció során?",
+      "explanation": "A DNS-ligáz zárja le a réseket az Okazaki-fragmensek között a lemaradó szálon.",
       "answers": [
         {
-          "text": "DNA polymerase III",
+          "text": "DNS-polimeráz III",
           "isCorrect": false
         },
         {
-          "text": "Helicase",
+          "text": "Helikáz",
           "isCorrect": false
         },
         {
-          "text": "Primase",
-          "isCorrect": false
-        },
-        {
-          "text": "DNA ligase",
+          "text": "DNS-ligáz",
           "isCorrect": true
+        },
+        {
+          "text": "Primáz",
+          "isCorrect": false
         }
       ]
     },
@@ -98,24 +104,24 @@
       "id": "10000000-0000-4000-8000-000000000004",
       "categoryId": "00000000-0000-4000-8000-000000000003",
       "difficulty": "EASY",
-      "text": "What is the approximate speed of light in a vacuum?",
-      "explanation": "Light travels at about 300,000 km per second.",
+      "text": "Körülbelül mekkora a fény sebessége vákuumban?",
+      "explanation": "A fény körülbelül 300 000 kilométert tesz meg másodpercenként.",
       "answers": [
         {
-          "text": "300,000 km/s",
+          "text": "30 000 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "3000 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "3 000 000 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "300 000 km/s",
           "isCorrect": true
-        },
-        {
-          "text": "30,000 km/s",
-          "isCorrect": false
-        },
-        {
-          "text": "3,000 km/s",
-          "isCorrect": false
-        },
-        {
-          "text": "3,000,000 km/s",
-          "isCorrect": false
         }
       ]
     },
@@ -123,23 +129,23 @@
       "id": "10000000-0000-4000-8000-000000000005",
       "categoryId": "00000000-0000-4000-8000-000000000003",
       "difficulty": "MEDIUM",
-      "text": "Which law states that force equals mass times acceleration?",
-      "explanation": "This is Newton\u0027s second law of motion.",
+      "text": "Melyik törvény mondja ki, hogy az erő egyenlő a tömeg és a gyorsulás szorzatával?",
+      "explanation": "Ez Newton mozgástörvényei közül a második.",
       "answers": [
         {
-          "text": "Newton\u0027s first law",
-          "isCorrect": false
-        },
-        {
-          "text": "Newton\u0027s second law",
+          "text": "Newton második törvénye",
           "isCorrect": true
         },
         {
-          "text": "Newton\u0027s third law",
+          "text": "Newton első törvénye",
           "isCorrect": false
         },
         {
-          "text": "Ohm\u0027s law",
+          "text": "Newton harmadik törvénye",
+          "isCorrect": false
+        },
+        {
+          "text": "Ohm törvénye",
           "isCorrect": false
         }
       ]
@@ -148,24 +154,424 @@
       "id": "10000000-0000-4000-8000-000000000006",
       "categoryId": "00000000-0000-4000-8000-000000000003",
       "difficulty": "HARD",
-      "text": "Which quantum number determines the shape of an atomic orbital?",
-      "explanation": "The azimuthal (angular momentum) quantum number l sets the orbital shape.",
+      "text": "Melyik kvantumszám határozza meg az atompálya alakját?",
+      "explanation": "A mellékkvantumszám (l) adja meg az orbitál alakját.",
       "answers": [
         {
-          "text": "Principal quantum number",
+          "text": "Főkvantumszám",
           "isCorrect": false
         },
         {
-          "text": "Spin quantum number",
-          "isCorrect": false
-        },
-        {
-          "text": "Magnetic quantum number",
-          "isCorrect": false
-        },
-        {
-          "text": "Azimuthal quantum number",
+          "text": "Mellékkvantumszám",
           "isCorrect": true
+        },
+        {
+          "text": "Spinkvantumszám",
+          "isCorrect": false
+        },
+        {
+          "text": "Mágneses kvantumszám",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "EASY",
+      "text": "Melyik gáz szükséges a növények fotoszintéziséhez?",
+      "explanation": "A növények szén-dioxidból és vízből építenek cukrot fény segítségével.",
+      "answers": [
+        {
+          "text": "Hélium",
+          "isCorrect": false
+        },
+        {
+          "text": "Nitrogén",
+          "isCorrect": false
+        },
+        {
+          "text": "Szén-dioxid",
+          "isCorrect": true
+        },
+        {
+          "text": "Metán",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000008",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "EASY",
+      "text": "Hány kromoszómája van egy egészséges embernek a testi sejtjeiben?",
+      "explanation": "Az embernek 23 kromoszómapárja, azaz 46 kromoszómája van.",
+      "answers": [
+        {
+          "text": "23",
+          "isCorrect": false
+        },
+        {
+          "text": "44",
+          "isCorrect": false
+        },
+        {
+          "text": "48",
+          "isCorrect": false
+        },
+        {
+          "text": "46",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000009",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "MEDIUM",
+      "text": "Melyik vércsoport nevezhető univerzális donornak?",
+      "explanation": "A 0 Rh-negatív vér szinte bárkinek adható.",
+      "answers": [
+        {
+          "text": "0 Rh-negatív",
+          "isCorrect": true
+        },
+        {
+          "text": "AB Rh-pozitív",
+          "isCorrect": false
+        },
+        {
+          "text": "A Rh-pozitív",
+          "isCorrect": false
+        },
+        {
+          "text": "B Rh-negatív",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000010",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "MEDIUM",
+      "text": "Melyik molekula hordozza az öröklődő információt?",
+      "explanation": "A DNS tartalmazza a genetikai információt.",
+      "answers": [
+        {
+          "text": "ATP",
+          "isCorrect": false
+        },
+        {
+          "text": "DNS",
+          "isCorrect": true
+        },
+        {
+          "text": "Hemoglobin",
+          "isCorrect": false
+        },
+        {
+          "text": "Keratin",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000011",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "HARD",
+      "text": "Melyik sejtszervecskében zajlik a fehérjeszintézis?",
+      "explanation": "A riboszómák az mRNS alapján állítják össze a fehérjéket.",
+      "answers": [
+        {
+          "text": "Lizoszóma",
+          "isCorrect": false
+        },
+        {
+          "text": "Peroxiszóma",
+          "isCorrect": false
+        },
+        {
+          "text": "Riboszóma",
+          "isCorrect": true
+        },
+        {
+          "text": "Centriólum",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000012",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "EASY",
+      "text": "Mi a víz forráspontja normál légköri nyomáson Celsius-fokban?",
+      "explanation": "A víz 100 °C-on forr tengerszinten.",
+      "answers": [
+        {
+          "text": "90 °C",
+          "isCorrect": false
+        },
+        {
+          "text": "110 °C",
+          "isCorrect": false
+        },
+        {
+          "text": "212 °C",
+          "isCorrect": false
+        },
+        {
+          "text": "100 °C",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000013",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "EASY",
+      "text": "Melyik bolygó van legközelebb a Naphoz?",
+      "explanation": "A Merkúr a Naprendszer legbelső bolygója.",
+      "answers": [
+        {
+          "text": "Merkúr",
+          "isCorrect": true
+        },
+        {
+          "text": "Vénusz",
+          "isCorrect": false
+        },
+        {
+          "text": "Mars",
+          "isCorrect": false
+        },
+        {
+          "text": "Föld",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000014",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "MEDIUM",
+      "text": "Mi az energia SI mértékegysége?",
+      "explanation": "Az energia mértékegysége a joule (J).",
+      "answers": [
+        {
+          "text": "Watt",
+          "isCorrect": false
+        },
+        {
+          "text": "Joule",
+          "isCorrect": true
+        },
+        {
+          "text": "Newton",
+          "isCorrect": false
+        },
+        {
+          "text": "Pascal",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000015",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "MEDIUM",
+      "text": "Melyik jelenség felelős a szivárvány színeire bontásáért?",
+      "explanation": "A vízcseppekben a különböző hullámhosszú fények eltérően törnek meg.",
+      "answers": [
+        {
+          "text": "A fényvisszaverődés",
+          "isCorrect": false
+        },
+        {
+          "text": "A polarizáció",
+          "isCorrect": false
+        },
+        {
+          "text": "A fénytörés (diszperzió)",
+          "isCorrect": true
+        },
+        {
+          "text": "Az elhajlás",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000016",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "HARD",
+      "text": "Mekkora a szökési sebesség a Föld felszínén megközelítőleg?",
+      "explanation": "A Földről való végleges távozáshoz kb. 11,2 km/s szükséges.",
+      "answers": [
+        {
+          "text": "7,9 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "3,0 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "25 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "11,2 km/s",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000017",
+      "categoryId": "00000000-0000-4000-8000-000000000011",
+      "difficulty": "EASY",
+      "text": "Mi a víz kémiai képlete?",
+      "explanation": "A vízmolekula két hidrogén- és egy oxigénatomból áll.",
+      "answers": [
+        {
+          "text": "H2O",
+          "isCorrect": true
+        },
+        {
+          "text": "CO2",
+          "isCorrect": false
+        },
+        {
+          "text": "O2",
+          "isCorrect": false
+        },
+        {
+          "text": "NaCl",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000018",
+      "categoryId": "00000000-0000-4000-8000-000000000011",
+      "difficulty": "EASY",
+      "text": "Melyik elem vegyjele az Au?",
+      "explanation": "Az Au a latin aurum szóból ered.",
+      "answers": [
+        {
+          "text": "Ezüst",
+          "isCorrect": false
+        },
+        {
+          "text": "Arany",
+          "isCorrect": true
+        },
+        {
+          "text": "Alumínium",
+          "isCorrect": false
+        },
+        {
+          "text": "Argon",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000019",
+      "categoryId": "00000000-0000-4000-8000-000000000011",
+      "difficulty": "MEDIUM",
+      "text": "Mekkora a tiszta víz pH-ja 25 °C-on?",
+      "explanation": "A tiszta víz semleges, pH-ja 7.",
+      "answers": [
+        {
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "text": "7",
+          "isCorrect": true
+        },
+        {
+          "text": "14",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000020",
+      "categoryId": "00000000-0000-4000-8000-000000000011",
+      "difficulty": "MEDIUM",
+      "text": "Melyik a legkönnyebb elem?",
+      "explanation": "A hidrogén atomjában csak egy proton és egy elektron van.",
+      "answers": [
+        {
+          "text": "Hélium",
+          "isCorrect": false
+        },
+        {
+          "text": "Lítium",
+          "isCorrect": false
+        },
+        {
+          "text": "Oxigén",
+          "isCorrect": false
+        },
+        {
+          "text": "Hidrogén",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000021",
+      "categoryId": "00000000-0000-4000-8000-000000000011",
+      "difficulty": "HARD",
+      "text": "Melyik nemesgáz rendszáma 10?",
+      "explanation": "A neon rendszáma 10.",
+      "answers": [
+        {
+          "text": "Neon",
+          "isCorrect": true
+        },
+        {
+          "text": "Argon",
+          "isCorrect": false
+        },
+        {
+          "text": "Kripton",
+          "isCorrect": false
+        },
+        {
+          "text": "Xenon",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000022",
+      "categoryId": "00000000-0000-4000-8000-000000000011",
+      "difficulty": "HARD",
+      "text": "Hány vegyértékelektronja van a szénatomnak?",
+      "explanation": "A szén a periódusos rendszer 14. csoportjában van, négy vegyértékelektronnal.",
+      "answers": [
+        {
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "text": "8",
+          "isCorrect": false
         }
       ]
     }

@@ -98,7 +98,7 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
     <div className="stack">
       <div className="quiz-top">
         <p className="muted" aria-live="polite">
-          Question {index + 1} of {quiz.totalQuestions}
+          {index + 1}. kérdés / {quiz.totalQuestions}
         </p>
         <Link
           to="/"
@@ -106,13 +106,13 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
           onClick={(e) => {
             if (
               !window.confirm(
-                'Leave the quiz? Your progress is kept, but the quiz stays unfinished.',
+                'Kilépsz a kvízből? Az eddigi haladásod megmarad, de a kvíz befejezetlen marad.',
               )
             )
               e.preventDefault();
           }}
         >
-          Leave quiz
+          Kilépés a kvízből
         </Link>
       </div>
       <div
@@ -121,7 +121,7 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
         aria-valuemin={0}
         aria-valuemax={quiz.totalQuestions}
         aria-valuenow={answered}
-        aria-label="Quiz progress"
+        aria-label="Kvíz haladása"
       >
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
@@ -165,12 +165,12 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
                 </span>
                 <span className="answer-text">{a.text}</span>
                 {isCorrect && (
-                  <span className="mark" aria-label="Correct answer">
+                  <span className="mark" aria-label="Helyes válasz">
                     ✓
                   </span>
                 )}
                 {isWrong && (
-                  <span className="mark" aria-label="Your incorrect answer">
+                  <span className="mark" aria-label="A te hibás válaszod">
                     ✗
                   </span>
                 )}
@@ -183,7 +183,7 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
         <div aria-live="polite">
           {response && (
             <div className={`feedback ${response.correct ? 'ok' : 'bad'}`}>
-              <p className="feedback-title">{response.correct ? '🎉 Correct!' : '❌ Incorrect'}</p>
+              <p className="feedback-title">{response.correct ? '🎉 Helyes!' : '❌ Helytelen'}</p>
               {response.explanation && <p>{response.explanation}</p>}
             </div>
           )}
@@ -197,7 +197,7 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
               className="link"
               onClick={() => void (response ? finish() : submit())}
             >
-              Retry
+              Újra
             </button>
           </div>
         )}
@@ -205,7 +205,7 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
         <div className="actions">
           {!response ? (
             <button className="btn primary big" type="submit" disabled={!selected || pending}>
-              {pending ? <Spinner label="Checking…" /> : 'Submit answer'}
+              {pending ? <Spinner label="Ellenőrzés…" /> : 'Válasz beküldése'}
             </button>
           ) : isLast ? (
             <button
@@ -215,11 +215,11 @@ function QuizView({ initial, onResync }: { initial: Quiz; onResync: () => void }
               disabled={pending}
               onClick={() => void finish()}
             >
-              {pending ? <Spinner label="Finishing…" /> : 'Finish quiz'}
+              {pending ? <Spinner label="Befejezés…" /> : 'Kvíz befejezése'}
             </button>
           ) : (
             <button ref={nextRef} className="btn primary big" type="button" onClick={next}>
-              Next question →
+              Következő kérdés →
             </button>
           )}
         </div>
@@ -240,7 +240,7 @@ export function QuizPage() {
 
   if (quiz.loading && !data) return <Loading />;
   if (quiz.error instanceof ApiError && (quiz.error.status === 404 || quiz.error.status === 400))
-    return <NotFound message="Quiz not found" />;
+    return <NotFound message="A kvíz nem található" />;
   if (quiz.error) return <ErrorState error={quiz.error} onRetry={quiz.reload} />;
   if (!data) return null;
   if (data.status === 'COMPLETED') return <Navigate to={`/quiz/${quizId}/results`} replace />;
