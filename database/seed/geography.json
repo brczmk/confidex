@@ -1,0 +1,86 @@
+{
+  "categories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "Geography",
+      "description": "Countries, capitals and landmarks"
+    }
+  ],
+  "questions": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "EASY",
+      "text": "What is the capital of France?",
+      "explanation": null,
+      "answers": [
+        {
+          "text": "Paris",
+          "isCorrect": true
+        },
+        {
+          "text": "Lyon",
+          "isCorrect": false
+        },
+        {
+          "text": "Marseille",
+          "isCorrect": false
+        },
+        {
+          "text": "Nice",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "MEDIUM",
+      "text": "Which river flows through Budapest?",
+      "explanation": "The Danube divides Buda and Pest.",
+      "answers": [
+        {
+          "text": "Tisza",
+          "isCorrect": false
+        },
+        {
+          "text": "Danube",
+          "isCorrect": true
+        },
+        {
+          "text": "Rhine",
+          "isCorrect": false
+        },
+        {
+          "text": "Vistula",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "categoryId": "00000000-0000-4000-8000-000000000004",
+      "difficulty": "HARD",
+      "text": "Which is the longest river in Europe?",
+      "explanation": "The Volga, at about 3,530 km, is Europe\u0027s longest river.",
+      "answers": [
+        {
+          "text": "Danube",
+          "isCorrect": false
+        },
+        {
+          "text": "Dnieper",
+          "isCorrect": false
+        },
+        {
+          "text": "Volga",
+          "isCorrect": true
+        },
+        {
+          "text": "Rhine",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

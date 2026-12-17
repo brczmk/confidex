@@ -203,3 +203,14 @@ npm run stop            # docker compose down (data kept; add -v to wipe)
 ```
 
 Frontend: http://localhost:3000 - Backend health: http://localhost:4000/health
+
+Database migrations and seed data (see [database/README.md](./database/README.md)):
+
+```powershell
+cd backend
+npm install
+$env:DATABASE_URL = "postgresql://confidex:<password>@localhost:5432/confidex"
+npm run db:migrate   # apply migrations to a fresh database
+npm run db:seed      # idempotent seed of the curated dev dataset
+npm test             # unit tests (add DATABASE_URL for the DB constraint tests)
+```
