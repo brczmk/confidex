@@ -247,3 +247,6 @@ test-results/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Python template above ignores lib/; the frontend source lib folder must be tracked
+!frontend/src/lib/
