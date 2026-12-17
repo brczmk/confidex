@@ -1,29 +1,17 @@
-import { useEffect, useState } from 'react';
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
-
-type ApiState = 'checking' | 'up' | 'down';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { NotFound } from './components/States';
+import { DashboardPage } from './pages/DashboardPage';
 
 export function App() {
-  const [api, setApi] = useState<ApiState>('checking');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${API_URL}/health`, { signal: controller.signal })
-      .then((res) => setApi(res.ok ? 'up' : 'down'))
-      .catch((err: unknown) => {
-        if (!(err instanceof DOMException && err.name === 'AbortError')) setApi('down');
-      });
-    return () => controller.abort();
-  }, []);
-
   return (
-    <main>
-      <h1>Confidex</h1>
-      <p className="tagline">Build Knowledge. Gain Confidence.</p>
-      <p role="status">
-        Backend: {api === 'checking' ? 'checking…' : api === 'up' ? 'connected' : 'unavailable'}
-      </p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="*" element={<NotFound title="Page not found" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
