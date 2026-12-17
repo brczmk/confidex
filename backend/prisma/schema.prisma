@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuizStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Category {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String        @db.VarChar(200)
+  description  String?
+  parentId     String?       @map("parent_id") @db.Uuid
+  isActive     Boolean       @default(true) @map("is_active")
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  parent       Category?     @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children     Category[]    @relation("CategoryTree")
+  questions    Question[]
+  quizSessions QuizSession[]
+
+  @@index([parentId])
+  @@map("categories")
+}
+
+model Question {
+  id               String                @id @default(uuid()) @db.Uuid
+  categoryId       String                @map("category_id") @db.Uuid
+  text             String                @map("question_text")
+  difficulty       Difficulty
+  explanation      String?
+  isActive         Boolean               @default(true) @map("is_active")
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime              @updatedAt @map("updated_at") @db.Timestamptz(3)
+  category         Category              @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  answers          Answer[]
+  sessionQuestions QuizSessionQuestion[]
+  responses        QuizResponse[]
+
+  @@index([categoryId, difficulty, isActive])
+  @@map("questions")
+}
+
+model Answer {
+  id           String         @id @default(uuid()) @db.Uuid
+  questionId   String         @map("question_id") @db.Uuid
+  text         String         @map("answer_text")
+  isCorrect    Boolean        @default(false) @map("is_correct")
+  displayOrder Int            @map("display_order")
+  question     Question       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  responses    QuizResponse[]
+
+  @@unique([questionId, displayOrder])
+  // Target of the composite FK that guarantees a response selects an answer of its own question.
+  @@unique([questionId, id])
+  @@index([questionId])
+  @@map("answers")
+}
+
+model QuizSession {
+  id              String                @id @default(uuid()) @db.Uuid
+  status          QuizStatus            @default(IN_PROGRESS)
+  categoryId      String                @map("category_id") @db.Uuid
+  difficulties    Difficulty[]
+  questionCount   Int                   @map("question_count")
+  startedAt       DateTime              @default(now()) @map("started_at") @db.Timestamptz(3)
+  completedAt     DateTime?             @map("completed_at") @db.Timestamptz(3)
+  correctAnswers  Int?                  @map("correct_answers")
+  scorePercentage Decimal?              @map("score_percentage") @db.Decimal(5, 2)
+  category        Category              @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  questions       QuizSessionQuestion[]
+  responses       QuizResponse[]
+
+  @@index([status, startedAt])
+  @@map("quiz_sessions")
+}
+
+model QuizSessionQuestion {
+  quizSessionId String        @map("quiz_session_id") @db.Uuid
+  questionId    String        @map("question_id") @db.Uuid
+  displayOrder  Int           @map("display_order")
+  quizSession   QuizSession   @relation(fields: [quizSessionId], references: [id], onDelete: Cascade)
+  question      Question      @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  response      QuizResponse?
+
+  @@id([quizSessionId, questionId])
+  @@unique([quizSessionId, displayOrder])
+  @@index([questionId])
+  @@map("quiz_session_questions")
+}
+
+model QuizResponse {
+  id               String              @id @default(uuid()) @db.Uuid
+  quizSessionId    String              @map("quiz_session_id") @db.Uuid
+  questionId       String              @map("question_id") @db.Uuid
+  selectedAnswerId String              @map("selected_answer_id") @db.Uuid
+  isCorrect        Boolean             @map("is_correct")
+  answeredAt       DateTime            @default(now()) @map("answered_at") @db.Timestamptz(3)
+  quizSession      QuizSession         @relation(fields: [quizSessionId], references: [id], onDelete: Cascade)
+  question         Question            @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  // The question must belong to the session.
+  sessionQuestion  QuizSessionQuestion @relation(fields: [quizSessionId, questionId], references: [quizSessionId, questionId], onDelete: Cascade)
+  // The selected answer must belong to the question.
+  selectedAnswer   Answer              @relation(fields: [questionId, selectedAnswerId], references: [questionId, id], onDelete: Restrict)
+
+  @@unique([quizSessionId, questionId])
+  @@index([selectedAnswerId])
+  @@map("quiz_responses")
+}

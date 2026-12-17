@@ -1,0 +1,173 @@
+{
+  "categories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Science",
+      "description": "Natural sciences"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Biology",
+      "description": "Life and living organisms",
+      "parentId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Physics",
+      "description": "Matter, energy and motion",
+      "parentId": "00000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "questions": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "EASY",
+      "text": "Which organ pumps blood around the human body?",
+      "explanation": "The heart is a muscular pump that circulates blood.",
+      "answers": [
+        {
+          "text": "Liver",
+          "isCorrect": false
+        },
+        {
+          "text": "Heart",
+          "isCorrect": true
+        },
+        {
+          "text": "Lung",
+          "isCorrect": false
+        },
+        {
+          "text": "Kidney",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "MEDIUM",
+      "text": "Which organelle is the main site of ATP production in a cell?",
+      "explanation": "Mitochondria produce most of the cell\u0027s ATP through cellular respiration.",
+      "answers": [
+        {
+          "text": "Nucleus",
+          "isCorrect": false
+        },
+        {
+          "text": "Ribosome",
+          "isCorrect": false
+        },
+        {
+          "text": "Mitochondrion",
+          "isCorrect": true
+        },
+        {
+          "text": "Golgi apparatus",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "categoryId": "00000000-0000-4000-8000-000000000002",
+      "difficulty": "HARD",
+      "text": "Which enzyme joins Okazaki fragments together during DNA replication?",
+      "explanation": "DNA ligase seals the nicks between Okazaki fragments on the lagging strand.",
+      "answers": [
+        {
+          "text": "DNA polymerase III",
+          "isCorrect": false
+        },
+        {
+          "text": "Helicase",
+          "isCorrect": false
+        },
+        {
+          "text": "Primase",
+          "isCorrect": false
+        },
+        {
+          "text": "DNA ligase",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "EASY",
+      "text": "What is the approximate speed of light in a vacuum?",
+      "explanation": "Light travels at about 300,000 km per second.",
+      "answers": [
+        {
+          "text": "300,000 km/s",
+          "isCorrect": true
+        },
+        {
+          "text": "30,000 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "3,000 km/s",
+          "isCorrect": false
+        },
+        {
+          "text": "3,000,000 km/s",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "MEDIUM",
+      "text": "Which law states that force equals mass times acceleration?",
+      "explanation": "This is Newton\u0027s second law of motion.",
+      "answers": [
+        {
+          "text": "Newton\u0027s first law",
+          "isCorrect": false
+        },
+        {
+          "text": "Newton\u0027s second law",
+          "isCorrect": true
+        },
+        {
+          "text": "Newton\u0027s third law",
+          "isCorrect": false
+        },
+        {
+          "text": "Ohm\u0027s law",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "categoryId": "00000000-0000-4000-8000-000000000003",
+      "difficulty": "HARD",
+      "text": "Which quantum number determines the shape of an atomic orbital?",
+      "explanation": "The azimuthal (angular momentum) quantum number l sets the orbital shape.",
+      "answers": [
+        {
+          "text": "Principal quantum number",
+          "isCorrect": false
+        },
+        {
+          "text": "Spin quantum number",
+          "isCorrect": false
+        },
+        {
+          "text": "Magnetic quantum number",
+          "isCorrect": false
+        },
+        {
+          "text": "Azimuthal quantum number",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}
