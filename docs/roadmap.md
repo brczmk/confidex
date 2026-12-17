@@ -128,23 +128,23 @@ The HLD describes persisting the selected question set for each quiz. Implement 
 
 ### Tasks
 
-- [ ] Add Zod schemas for category and question query parameters.
-- [ ] Implement `GET /api/categories`.
-- [ ] Implement `GET /api/categories/:id`.
-- [ ] Implement `GET /api/categories/:id/stats`.
-- [ ] Implement `GET /api/questions/count` with category and difficulty filters.
-- [ ] Add consistent error response format and HTTP status handling.
-- [ ] Add pagination to any endpoint that returns question lists.
-- [ ] Add OpenAPI documentation.
-- [ ] Add unit and integration tests for filters, inactive records and empty categories.
+- [x] Add Zod schemas for category and question query parameters.
+- [x] Implement `GET /api/categories`.
+- [x] Implement `GET /api/categories/:id`.
+- [x] Implement `GET /api/categories/:id/stats`.
+- [x] Implement `GET /api/questions/count` with category and difficulty filters.
+- [x] Add consistent error response format and HTTP status handling.
+- [x] Add pagination to any endpoint that returns question lists (N/A: no question-list endpoint in the MVP, see FN-02).
+- [x] Add OpenAPI documentation.
+- [x] Add unit and integration tests for filters, inactive records and empty categories.
 
 ### Exit criteria
 
-- [ ] Dashboard can retrieve active categories.
-- [ ] UI can display question availability by category and difficulty.
-- [ ] Invalid category IDs and invalid filters return predictable errors.
-- [ ] Counts match the seeded database content.
-- [ ] API documentation reflects the implemented contracts.
+- [x] Dashboard can retrieve active categories.
+- [x] UI can display question availability by category and difficulty.
+- [x] Invalid category IDs and invalid filters return predictable errors.
+- [x] Counts match the seeded database content.
+- [x] API documentation reflects the implemented contracts.
 
 ---
 
