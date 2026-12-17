@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { NotFound } from './components/States';
 import { DashboardPage } from './pages/DashboardPage';
 import { QuizPage } from './pages/QuizPage';
+import { ResultsPage } from './pages/ResultsPage';
 
 export function App() {
   return (
@@ -11,6 +12,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<DashboardPage />} />
           <Route path="quiz/:quizId" element={<QuizPage />} />
+          <Route path="quiz/:quizId/results" element={<ResultsPage />} />
           <Route path="*" element={<NotFound title="Page not found" />} />
         </Route>
       </Routes>
