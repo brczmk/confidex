@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaClient } from '@prisma/client';
 import pg from 'pg';
 import type { Config } from './config.js';
+import { registerCatalogRoutes } from './catalog/routes.js';
 import { registerErrorHandling } from './errors.js';
 import { registerQuizRoutes } from './quiz/routes.js';
 
@@ -32,6 +33,7 @@ export function buildApp(config: Config) {
     }
   });
 
+  registerCatalogRoutes(app, prisma);
   registerQuizRoutes(app, prisma);
 
   app.addHook('onClose', async () => {

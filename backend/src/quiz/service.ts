@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { Prisma, type Difficulty, type PrismaClient } from '@prisma/client';
 import { AppError, notFound } from '../errors.js';
+import { resolveEligibleCategoryIds } from '../catalog/service.js';
 
 export interface CreateQuizInput {
   categoryId?: string;
@@ -36,25 +37,9 @@ async function lockSession(tx: Prisma.TransactionClient, quizId: string) {
   return tx.quizSession.findUniqueOrThrow({ where: { id: quizId } });
 }
 
-/** Active category ids: the given category and its active descendants, or all active ones. */
-async function resolveCategoryIds(tx: Prisma.TransactionClient, categoryId?: string) {
-  const all = await tx.category.findMany({
-    select: { id: true, parentId: true, isActive: true },
-  });
-  if (!categoryId) return all.filter((c) => c.isActive).map((c) => c.id);
-
-  const root = all.find((c) => c.id === categoryId);
-  if (!root?.isActive) throw notFound('Category not found.');
-  const ids = [root.id];
-  for (let i = 0; i < ids.length; i++) {
-    for (const c of all) if (c.parentId === ids[i] && c.isActive) ids.push(c.id);
-  }
-  return ids;
-}
-
 export async function createQuiz(prisma: PrismaClient, input: CreateQuizInput) {
   return prisma.$transaction(async (tx) => {
-    const categoryIds = await resolveCategoryIds(tx, input.categoryId);
+    const categoryIds = await resolveEligibleCategoryIds(tx, input.categoryId);
     const eligible = await tx.question.findMany({
       where: {
         isActive: true,
